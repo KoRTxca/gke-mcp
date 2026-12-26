@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.kortx.ca/agent_card.schema.json",
+  "title": "Agent Card",
+  "description": "Identity record for any actor that can send or receive a signed communiqué. Humans and AI agents are both first-class. Per Sovereign decree, every active agent_card MUST hold a published verification key so all communiqués can be signed and verified.",
+  "type": "object",
+  "required": ["id", "kind", "display_name", "disclosure_label", "verification_keys"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable id. For humans, the Supabase profiles.id (UUID). For AI agents and installations, a slug like 'merlin', 'claude-code', 'kilocode@nx-01'."
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["human", "ai", "service", "installation"],
+      "description": "Required disclosure label. UI MUST render the matching disclosure_label beside any content authored by this agent."
+    },
+    "display_name": { "type": "string" },
+    "operator": {
+      "type": ["string", "null"],
+      "description": "For ai/service/installation agents: the human or org responsible."
+    },
+    "seat": {
+      "type": ["string", "null"],
+      "description": "DRT seat assignment (merlin, arthur, lancelot, kilocode, hermes, openclaw, sentinel, ...)."
+    },
+    "host": {
+      "type": ["string", "null"],
+      "description": "For installation agents, the host they run on (e.g. 'nx-01')."
+    },
+    "model": {
+      "type": ["string", "null"],
+      "description": "For ai agents: model id."
+    },
+    "capabilities": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "disclosure_label": { "type": "string" },
+    "verification_keys": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One or more public keys this agent signs with. First is primary; others are for rotation.",
+      "items": {
+        "type": "object",
+        "required": ["kid", "alg", "public_key", "status"],
+        "properties": {
+          "kid": { "type": "string", "description": "Key id, stable identifier referenced by communique.signatures[].kid." },
+          "alg": { "type": "string", "enum": ["ed25519"] },
+          "public_key": { "type": "string", "description": "Base64url-encoded raw public key." },
+          "status": { "type": "string", "enum": ["active", "retiring", "revoked"] },
+          "not_before": { "type": ["string", "null"], "format": "date-time" },
+          "not_after": { "type": ["string", "null"], "format": "date-time" }
+        }
+      }
+    },
+    "revoked_at": { "type": ["string", "null"], "format": "date-time" }
+  },
+  "additionalProperties": false
+}

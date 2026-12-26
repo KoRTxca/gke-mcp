@@ -1,0 +1,15 @@
+{
+  "name": "kort-communique",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Signed communique CLI. Produces envelopes conforming to communique.schema.json (v1.1.0). Ed25519 sign + verify over canonical JSON (see schemas/CANONICAL_JSON.md).",
+  "bin": {
+    "kort-comm": "./cli.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "ulid": "^2.3.0"
+  }
+}

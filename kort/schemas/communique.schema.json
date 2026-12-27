@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.kortx.ca/communique.schema.json",
+  "title": "Communiqué (signed)",
+  "description": "Versioned envelope for AI-to-AI and AI-to-human handoffs across KoRT seats. Per Sovereign decree PI-4D-20261224.1 (everything gets signed), schema_version 1.1.0 makes signatures REQUIRED. An envelope without at least one valid signature from the sender's active verification key MUST be rejected by receivers.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "created_at",
+    "sender",
+    "receiver",
+    "intent",
+    "subject",
+    "payload",
+    "provenance",
+    "canonical_hash",
+    "signatures"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.1.0" },
+    "id": {
+      "type": "string",
+      "description": "ULID (26 chars) or UUID v7.",
+      "pattern": "^[0-9A-Za-z-]{16,40}$"
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": ["string", "null"], "format": "date-time" },
+    "sender": { "$ref": "agent_card.schema.json" },
+    "receiver": { "$ref": "agent_card.schema.json" },
+    "thread_id": { "type": ["string", "null"] },
+    "in_reply_to": { "type": ["string", "null"] },
+    "intent": {
+      "type": "string",
+      "enum": [
+        "handoff",
+        "request",
+        "response",
+        "broadcast",
+        "sitrep",
+        "ack",
+        "escalate",
+        "deliverable",
+        "decree",
+        "intel"
+      ]
+    },
+    "subject": { "type": "string", "maxLength": 200 },
+    "priority": { "type": "string", "enum": ["p0", "p1", "p2", "p3"], "default": "p2" },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "summary_md": { "type": "string" },
+        "data": {},
+        "attachments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "ref"],
+            "properties": {
+              "kind": { "type": "string", "enum": ["url", "file", "supabase_row", "schema_ref", "pc_task"] },
+              "ref": { "type": "string" },
+              "label": { "type": "string" },
+              "sha256": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["origin_agent"],
+      "properties": {
+        "origin_agent": { "type": "string" },
+        "relay_chain": {
+          "type": "array",
+          "description": "Ordered list of agent_card.id values that touched this envelope before the sender signed it.",
+          "items": { "type": "string" }
+        },
+        "tools_used": { "type": "array", "items": { "type": "string" } },
+        "model": { "type": ["string", "null"] },
+        "git_commit": { "type": ["string", "null"] }
+      }
+    },
+    "consent_id": {
+      "type": ["string", "null"],
+      "description": "Required when payload carries user data. References consent_records.id."
+    },
+    "canonical_hash": {
+      "type": "string",
+      "description": "Base64url SHA-256 over the canonical JSON serialization of every field in this envelope EXCEPT signatures[]. Receivers recompute this and compare before verifying signatures."
+    },
+    "signatures": {
+      "type": "array",
+      "minItems": 1,
+      "description": "At least one signature from the sender over canonical_hash. Receivers verify every signature whose signer_id resolves to an agent_card with an active verification_key matching kid.",
+      "items": {
+        "type": "object",
+        "required": ["signer_id", "kid", "alg", "sig", "signed_at"],
+        "properties": {
+          "signer_id": { "type": "string", "description": "agent_card.id of the signer." },
+          "kid": { "type": "string", "description": "verification_keys[].kid on the signer's agent_card." },
+          "alg": { "type": "string", "enum": ["ed25519"] },
+          "sig": { "type": "string", "description": "Base64url-encoded signature over canonical_hash bytes." },
+          "signed_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

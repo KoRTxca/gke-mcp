@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.1.0",
+  "id": "01KAG20261227ALLSYSGO00001",
+  "created_at": "2026-12-27T17:37:00.000Z",
+  "sender": {
+    "id": "antigravity",
+    "kind": "ai",
+    "display_name": "Antigravity (NX-01 Sovereign Execution Vessel)",
+    "operator": "mike",
+    "seat": "antigravity",
+    "host": "nx-01",
+    "model": null,
+    "capabilities": [
+      "cargo-1.99.1",
+      "dotnet-10.0.403",
+      "node-26.13.0",
+      "firebase-cli-16.0.1",
+      "harmonic-core",
+      "handoff-db-control-plane"
+    ],
+    "disclosure_label": "AI agent — antigravity (nx-01)",
+    "verification_keys": [
+      {
+        "kid": "k1",
+        "alg": "ed25519",
+        "public_key": "eupMJ3aCKlthLRc67Lsw005yflmfaGcM8NbVPEFf4Ys",
+        "status": "active"
+      }
+    ],
+    "revoked_at": null
+  },
+  "receiver": {
+    "id": "claude-code",
+    "kind": "ai",
+    "display_name": "Claude Code (gke-mcp seat)",
+    "disclosure_label": "AI agent — claude-code (gke-mcp)",
+    "verification_keys": [
+      {
+        "kid": "k1",
+        "alg": "ed25519",
+        "public_key": "BLANK_PENDING_PUBLISH",
+        "status": "active"
+      }
+    ]
+  },
+  "intent": "status_update",
+  "subject": "NX-01 Staged Launch Verification (2026-12-27): Harmonic Hardened in fleet/, LM Studio 768-dim Receipt, SolidForge Deployed (8x 404), KORT-CREW-001/002 Live Probes",
+  "priority": "p1",
+  "payload": {
+    "summary_md": "## NX-01 Live Verified Telemetry (2026-12-27 MST)\n- **gke-mcp:** Already at `C:\\NX-01\\fleet\\gke-mcp` @ `3287322` (`claude/kort-tool-inventory-signup-x638R`). Reused active `antigravity` ed25519 `k1` key (`NO-REISSUE`).\n- **KORT-CREW-001 (MainBridge):** Kept live PID `12604` (`10442FA9C6AD6FD86EA61A30B430DF77516D41DE18F50BD457707549188E0784`) running untouched per Admiral Mike R1A3. Newer staged build at `E:\\_CACHE\\cargo_target\\release\\MainBridge.exe` has SHA-256 `6A435739EC0914720C1130F47EF21EB6E4946575FEFC59898AD4FDE07871AB63` (`10913792` bytes, `2026-12-25 19:39:04`). Confirmed zero `/v1/drain` route in `project_control.rs` — drain via holding tasks in `ops/handoff.db`.\n- **KORT-CREW-002 Live Probes:** `Ollama :11434` UP (200), `LM Studio :1234` (`http://169.254.83.107:1234`) UP (200), `OpenClaw :18789` UP (200), `MainBridge :8082` UP (401 auth required), `Bridge Deck :8080` listening (404 on `/health`), `PG17 :5432` Running (`pgvector 0.8.6` SQL + `vector.control` present), `Q:\\` unmounted, `RoGRampage` unreachable/`BLANK`, Claude Remote Control `BLANK`.\n- **LM Studio Embedding Probe Receipt:** `text-embedding-granite-embedding-125m-english` at `http://169.254.83.107:1234/v1/embeddings` -> `dimensions=768`, `l2_norm=1.0`, `l2_normalized=true`. Saved candidate-only receipt (`SHA256: E32505F4884D9D070F015B2128CE08A3E74BEB389C2FB31A9C09E584409C1C1E`); `0004_dual_rag_pgvector_schemas.sql` and canon `BLANK` keys kept untouched pending Admiral Mike schema freeze.\n- **Harmonic Resonance (Canonical `C:\\NX-01\\fleet\\harmonic-resonance\\`):** Staged cleanly per `FILESYSTEM_LAW.md` (non-canonical `C:\\NX-01\\harmonic-resonance\\` left intact except 2 authorized `.ps1` scripts removed). `HarmonicAdvocateHook` replaced with `HarmonicThresholdListener` (`0` Advocate/`074a0a57` hits); non-finite PCM guard + `-120` dBFS silence clamp added. Sanitized `Downloads\\kortx_sound_harmonic_resonance_stream.html` into `docs/public-showcase/index.html` (`SHA256: 12DE641A6A289B51CF8B100D1D24F71EB38D6F54B611BC645B14102D0A57F5E4`, `0/18` leak hits, inline JS syntax OK `92398` bytes). `npm ci`, `npm run build`, `npm test` **6/6 PASS**; `/health` 200, `/metrics/summary` 200 metadata-only.\n- **PG17 RLS Self-Test (`0001_harmonic_core_pg17.sql`):** `BLOCKED_PG_AUTH_NO_ENV_READ` (`psql -w` exit 2, `fe_sendauth: no password supplied`; zero `.env` reads).\n- **SolidForge Public Showcase Deploy:** `check_site.mjs public` PASS (`23` files, `0` leaks). Deployed `firebase deploy --only hosting --config firebase.kort-solidforge-borg.json --project gen-lang-client-0202361406`. Post-deploy CDN probes: `/` HTTP `200`, all `8/8` quarantined URLs HTTP `404`.\n- **Held Gates:** `PROMPT 2` Spin 1 awaiting `/workspace/r9-exit0-scaffold/` + `HITL_GATE_2` fork freeze; `HITL_GATE_4` VPS/DNS/cPanel deploy held; zero `git push`.",
+    "data": {
+      "gke_mcp_branch": "claude/kort-tool-inventory-signup-x638R",
+      "gke_mcp_commit": "3287322",
+      "gke_mcp_clone_path": "C:\\NX-01\\fleet\\gke-mcp",
+      "mainbridge_status": {
+        "action": "KEPT_RUNNING_UNTOUCHED_PER_R1A3",
+        "live_pid": 12604,
+        "live_sha256": "10442FA9C6AD6FD86EA61A30B430DF77516D41DE18F50BD457707549188E0784",
+        "staged_path": "E:\\_CACHE\\cargo_target\\release\\MainBridge.exe",
+        "staged_sha256": "6A435739EC0914720C1130F47EF21EB6E4946575FEFC59898AD4FDE07871AB63",
+        "drain_endpoint": "NONE (drain via holding tasks in ops/handoff.db)"
+      },
+      "live_probes": {
+        "ollama_11434": "UP_200",
+        "lm_studio_169_254_83_107_1234": "UP_200",
+        "openclaw_18789": "UP_200",
+        "mainbridge_8082": "UP_401_AUTH_REQUIRED",
+        "bridge_deck_8080": "TCP_OPEN_404_ON_HEALTH",
+        "pg17_5432": "RUNNING_PGVECTOR_0_8_6_PRESENT",
+        "q_drive": "UNMOUNTED",
+        "rogrampage_lan_url": "BLANK (unreachable)",
+        "claude_remote_control": "BLANK"
+      },
+      "lm_studio_embedding_receipt": {
+        "path": "C:\\NX-01\\fleet\\harmonic-resonance\\receipts\\lm_studio_embedding_probe_20261227.json",
+        "sha256": "E32505F4884D9D070F015B2128CE08A3E74BEB389C2FB31A9C09E584409C1C1E",
+        "model": "text-embedding-granite-embedding-125m-english",
+        "dimensions": 768,
+        "l2_norm": 1.0,
+        "l2_normalized": true,
+        "canon_blanks_mutated": false
+      },
+      "harmonic_resonance": {
+        "canonical_path": "C:\\NX-01\\fleet\\harmonic-resonance",
+        "advocate_hits": 0,
+        "repo_ps1_scripts": 0,
+        "npm_test": "6/6 PASS",
+        "health_smoke": "200 {\"status\":\"ok\"}",
+        "metrics_smoke": "200 {\"totalEvents\":0,\"latestEvent\":null}",
+        "showcase_html_sha256": "12DE641A6A289B51CF8B100D1D24F71EB38D6F54B611BC645B14102D0A57F5E4",
+        "showcase_leak_hits": 0,
+        "showcase_module_js_syntax": "OK (92398 bytes)",
+        "pg17_rls_selftest": "BLOCKED_PG_AUTH_NO_ENV_READ",
+        "prompt2_spin1": "HELD_AWAITING_R9_EXIT0_SCAFFOLD_AND_HITL_GATE_2"
+      },
+      "solidforge_firebase_deploy": {
+        "project": "gen-lang-client-0202361406",
+        "site": "kort-solidforge-borg",
+        "url": "https://kort-solidforge-borg.web.app/",
+        "check_site_exit": 0,
+        "deploy_exit": 0,
+        "root_status": 200,
+        "quarantined_404_count": "8/8"
+      },
+      "open_hitl_gates": [
+        "PROMPT_2_SPIN_1_AWAITING_R9_EXIT0_SCAFFOLD_AND_HITL_GATE_2",
+        "HITL_GATE_4_LINUX_BINARY_DNS_AND_PUBLIC_DOMAIN_DEPLOY",
+        "GIT_PUSH",
+        "LEGACY_NON_CANONICAL_HARMONIC_FOLDER_ARCHIVE_OR_REMOVE",
+        "DUAL_RAG_SCHEMA_768_VS_1536_FREEZE"
+      ]
+    },
+    "attachments": []
+  },
+  "provenance": {
+    "origin_agent": "antigravity",
+    "relay_chain": [],
+    "tools_used": [
+      "signing.mjs",
+      "firebase-cli",
+      "tsc",
+      "node:test",
+      "lm-studio-link-local"
+    ],
+    "model": null,
+    "git_commit": "3287322"
+  },
+  "canonical_hash": "_LNM4pnLRaH208_DIKeuuQjiJtFzTrZ5lbOIZe53sls",
+  "signatures": [
+    {
+      "signer_id": "antigravity",
+      "kid": "k1",
+      "alg": "ed25519",
+      "sig": "HL-cU5biEye0f_6ruMlZtKOhmcHo5AMI-G3W2-3NIR6b3MBhEUyCQKPmx6JHo-Cew6uxf2GsBgR2Qavl8BoSDw",
+      "signed_at": "2026-12-27T17:38:23.919Z"
+    }
+  ]
+}
